@@ -1,0 +1,41 @@
+# creatio-classic-audit
+
+[![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](#)
+
+**Free, local, zero-dependency CLI auditor** for legacy **Creatio Classic UI (`BasePageV2` / 7.x)** client schemas before migrating to **Creatio 8.3 Freedom UI**.
+
+Since Creatio 8.3.2 retired the Classic UI shell, partners and enterprise teams need a fast way to spot hidden JavaScript blockers *before* quoting or starting a migration.
+
+- **100% local:** no network calls, no database, no customer data required.
+- **Accepts:** a single `.js` schema, a directory, or an anonymized metadata `.zip` package.
+- **Flags:** `sandbox`, client `EntitySchemaQuery`, `ServiceHelper`, `this.get/set`, `Ext.*`, direct DOM/jQuery, `ProcessModuleUtilities`, `asyncValidate`, legacy CSS, plus **Clean-Room warnings** (accidental hardcoded emails, URLs, IPs, token-like literals).
+
+## Quick Start
+
+```bash
+# Try it on the bundled Classic Order schema
+python creatio_classic_audit.py examples/UsrOrderPageV2.js -o sample_audit_report.md --json audit.json
+
+# Or audit your own anonymized package .zip / folder
+python creatio_classic_audit.py path/to/anonymized_package.zip -o audit_report.md --json audit.json
+```
+
+Secrets matched by `api_key_like` are automatically redacted (`apiKey=<redacted>`) in reports so you never accidentally share live credentials.
+
+## Sample Output
+
+| Schema | Entity | Tier | Score | Diff Ops | Details | Rules | Methods | Manual hrs | Hygiene |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `UsrOrderPageV2` | `Order` | **Medium** | 38 | 3 | 1 | 1 | 4 | 23.0 | Clean |
+
+## Need This Migrated at a Fixed Price?
+
+I run **FreedomMigrate** — an async, white-label `Classic -> Freedom UI 8.3` migration service built for Creatio partners (UAE, Israel, Singapore, Australia, EU & US).
+
+- **Zero production data access** (anonymized metadata `.zip` only)
+- **Zero meeting overhead** (written English + 3-min narrated Loom walkthroughs)
+- **\$900 fixed-price pilot** for 1 complex card in 5 business days — **payable only after your team passes code review**
+
+→ Free 24-hour audit & sample walkthrough: **https://freedommigrate.dev**
