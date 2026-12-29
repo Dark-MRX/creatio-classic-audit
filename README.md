@@ -10,7 +10,9 @@ Since Creatio 8.3.2 retired the Classic UI shell, partners and enterprise teams 
 
 - **100% local:** no network calls, no database, no customer data required.
 - **Accepts:** a single `.js` schema, a directory, or an anonymized metadata `.zip` package.
-- **Flags:** `sandbox`, client `EntitySchemaQuery`, `ServiceHelper`, `this.get/set`, `Ext.*`, direct DOM/jQuery, `ProcessModuleUtilities`, `asyncValidate`, legacy CSS, plus **Clean-Room warnings** (accidental hardcoded emails, URLs, IPs, token-like literals).
+- **Classifies schema types:** `Page`, `Section`, `Detail`, `MiniPage`, `MixinOrModule`, and skips `AlreadyFreedomUI` (`0h`).
+- **22 legacy blockers + 4 Clean-Room hygiene rules:** checks `sandbox`, `ESQ`, `Insert/Update/Delete/BatchQuery`, `ServiceHelper`, `AjaxProvider/fetch`, `this.get/set`, `Ext.*`, DOM/jQuery, `ProcessModuleUtilities`, `asyncValidate`, `onEntityInitialized`, `Terrasoft.chain`, `RightUtilities`, `SysSettings/SysValue`, `LookupUtilities/ModalBox/NetworkUtilities`, `mixins`, `modules`, `messages`, `rules`, `lookupListConfig`, `change:*` listeners, and legacy CSS.
+- **Full-package Clean-Room scan:** checks **ALL** `.js`, `.cs`, `.json`, `.xml`, and `.sql` files inside `.zip` archives for embedded emails, URLs, IPv4s, and secret-like literals (`ApiPassword=<redacted>`), plus counts C# `WebService` / `EntityEventListener` files.
 
 ## Quick Start
 
