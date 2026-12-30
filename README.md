@@ -1,8 +1,9 @@
 # creatio-classic-audit
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
+[![CI](https://github.com/Dark-MRX/creatio-classic-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/Dark-MRX/creatio-classic-audit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](#)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](SECURITY.md)
 
 **Free, local, zero-dependency CLI auditor** for legacy **Creatio Classic UI (`BasePageV2` / 7.x)** client schemas before migrating to **Creatio 8.3 Freedom UI**.
 
@@ -17,11 +18,12 @@ Since Creatio 8.3.2 retired the Classic UI shell, partners and enterprise teams 
 ## Quick Start
 
 ```bash
-# Try it on the bundled Classic Order schema
+# Try it on the bundled Classic Order schema or full sample package .zip
 python creatio_classic_audit.py examples/UsrOrderPageV2.js -o sample_audit_report.md --json audit.json
+python creatio_classic_audit.py examples/sample_classic_package.zip -o pkg_audit.md --fail-on-hygiene
 
-# Or audit your own anonymized package .zip / folder
-python creatio_classic_audit.py path/to/anonymized_package.zip -o audit_report.md --json audit.json
+# Or audit your own anonymized package .zip / folder (CI exits code 2 on PII/secret hits)
+python creatio_classic_audit.py path/to/anonymized_package.zip -o audit_report.md --json audit.json --fail-on-hygiene
 ```
 
 Secrets matched by `api_key_like` are automatically redacted (`apiKey=<redacted>`) in reports so you never accidentally share live credentials.

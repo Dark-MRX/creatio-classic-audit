@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "creatio-classic-audit"
+version = "2.1.0"
+description = "Zero-dependency local auditor for legacy Creatio Classic UI (BasePageV2 / 7.x) packages before Freedom UI 8.3 migration."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+dependencies = []
+keywords = ["creatio", "freedom-ui", "low-code", "static-analysis", "crm", "migration"]
+
+[project.scripts]
+creatio-classic-audit = "creatio_classic_audit:main"
+
+[tool.setuptools]
+py-modules = ["creatio_classic_audit"]

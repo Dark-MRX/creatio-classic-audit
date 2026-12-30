@@ -376,6 +376,7 @@ def main() -> int:
     ap.add_argument("input", help="Path to a .js schema, folder, or anonymized metadata .zip package")
     ap.add_argument("-o", "--output", default="audit_report.md", help="Output markdown report path")
     ap.add_argument("--json", dest="json_out", help="Optional JSON output path")
+    ap.add_argument("--fail-on-hygiene", action="store_true", help="Exit with code 2 if Clean-Room PII/secret warnings are found (useful in CI)")
     args = ap.parse_args()
 
     src = Path(args.input)
@@ -410,6 +411,10 @@ def main() -> int:
 
     print(f"OK: Audited {len(items)} schema(s). C# files: {cs_stats['cs_files']}. Est. manual effort: {round(sum(i.est_manual_hours for i in items), 1)} hrs")
     print(f"Report saved to: {out_path.resolve()}")
+    if pkg_hygiene:
+        print(f"WARNING: Clean-Room hygiene flags detected in {len(pkg_hygiene)} file(s).")
+        if args.fail_on_hygiene:
+            return 2
     print(f"Need fixed-price Freedom UI 8.3 migration? -> {CTA_URL}")
     return 0
 
