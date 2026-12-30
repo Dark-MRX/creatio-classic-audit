@@ -366,7 +366,7 @@ def to_markdown(
         "",
         "---",
         "*Need these schemas migrated to clean Creatio 8.3 Freedom UI at a fixed price (no prod DB access needed)?*  ",
-        f"*Free 24-hour fixed quote & $900 single-card pilot -> {CTA_URL}*",
+        f"*Free 24-hour fixed quote & $690 first-partner pilot -> {CTA_URL}*",
     ])
     return "\n".join(lines) + "\n"
 

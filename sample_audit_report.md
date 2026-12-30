@@ -27,4 +27,4 @@ No embedded emails, external URLs, IPv4 literals, or secret-like strings detecte
 
 ---
 *Need these schemas migrated to clean Creatio 8.3 Freedom UI at a fixed price (no prod DB access needed)?*  
-*Free 24-hour fixed quote & $900 single-card pilot -> https://freedommigrate.dev*
+*Free 24-hour fixed quote & $690 first-partner pilot -> https://freedommigrate.dev*

@@ -36,8 +36,8 @@ Secrets matched by `api_key_like` are automatically redacted (`apiKey=<redacted>
 
 I run **FreedomMigrate** — an async, white-label `Classic -> Freedom UI 8.3` migration service built for Creatio partners (UAE, Israel, Singapore, Australia, EU & US).
 
-- **Zero production data access** (anonymized metadata `.zip` only)
-- **Zero meeting overhead** (written English + 3-min narrated Loom walkthroughs)
-- **\$900 fixed-price pilot** for 1 complex card in 5 business days — **payable only after your team passes code review**
+- **Zero production data access** (Configuration metadata `.zip` only)
+- **100% async delivery** (Slack/Jira/PRs + narrated Loom walkthroughs, `<4h` reply SLA)
+- **\$690 first-partner pilot** for 1 Medium/Complex card (`Score ≤ 65`) in 5 business days — **\$0 upfront, live 8.3 sandbox Loom demo before invoice + 7-day post-merge fix warranty**
 
 → Free 24-hour audit & sample walkthrough: **https://freedommigrate.dev**
